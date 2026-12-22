@@ -1,0 +1,69 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const G = require("../extension/game.js");
+const { subjects, wordsFor } = require("../extension/words.js");
+
+test("word lists: six subjects, valid words and hints, no duplicates per list", () => {
+  assert.equal(subjects.length, 6);
+  let total = 0;
+  for (const s of subjects) {
+    for (const level of ["easy", "harder"]) {
+      const words = wordsFor(s.id, level);
+      assert.ok(words.length >= 10, s.id + " " + level);
+      const seen = new Set();
+      for (const [word, hint] of words) {
+        total += 1;
+        assert.match(word, /^[A-Z]+$/, word);
+        assert.ok(hint.length > 3, word + " hint");
+        assert.ok(!seen.has(word), "duplicate " + word);
+        seen.add(word);
+      }
+    }
+  }
+  assert.equal(total, 124);
+});
+
+test("win path: correct guesses reveal and win, points awarded", () => {
+  const g = G.newGame(["CAT", "It says miaow"]);
+  assert.deepEqual(G.display(g), ["_", "_", "_"]);
+  assert.equal(G.guess(g, "c").correct, true);
+  G.guess(g, "A");
+  assert.equal(g.status, "playing");
+  G.guess(g, "T");
+  assert.equal(g.status, "won");
+  assert.deepEqual(G.display(g), ["C", "A", "T"]);
+  assert.ok(G.pointsFor(g) > 0);
+});
+
+test("lose path: eight wrong guesses finish the picture and reveal the word", () => {
+  const g = G.newGame(["CAT", "hint"]);
+  for (const letter of "BDEFGHIJ") G.guess(g, letter);
+  assert.equal(g.wrong, 8);
+  assert.equal(g.status, "lost");
+  assert.deepEqual(G.display(g), ["C", "A", "T"]);
+  assert.equal(G.pointsFor(g), 0);
+});
+
+test("repeat and invalid guesses are ignored", () => {
+  const g = G.newGame(["DOG", "hint"]);
+  G.guess(g, "X");
+  assert.equal(G.guess(g, "X").accepted, false);
+  assert.equal(G.guess(g, "1").accepted, false);
+  assert.equal(G.guess(g, "").accepted, false);
+  assert.equal(g.wrong, 1);
+});
+
+test("show-a-letter help reveals without a wrong guess, twice only", () => {
+  const g = G.newGame(["FROG", "hint"]);
+  const first = G.showLetter(g, () => 0);
+  assert.ok("FROG".includes(first));
+  assert.equal(g.wrong, 0);
+  assert.equal(g.helpsLeft, 1);
+  G.showLetter(g, () => 0);
+  assert.equal(G.showLetter(g, () => 0), null);
+});
+
+test("pickWord avoids repeating the last word", () => {
+  const words = [["CAT", "h"], ["DOG", "h"]];
+  for (let i = 0; i < 20; i++) assert.equal(G.pickWord(words, "CAT")[0], "DOG");
+});

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Hangman</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🎈 Kids Hangman</h1>
+  <div class="score" aria-label="Score">
+    <span>⭐ <b id="points">0</b></span>
+    <span>🔥 streak <b id="streak">0</b></span>
+    <span>🏆 best <b id="best">0</b></span>
+  </div>
+</header>
+
+<nav class="pickers" aria-label="Choose subject and level">
+  <div id="subjects" role="group" aria-label="Subject"></div>
+  <div id="levels" role="group" aria-label="Level">
+    <button type="button" data-level="easy">🌱 Easy</button>
+    <button type="button" data-level="harder">🚀 Harder</button>
+  </div>
+</nav>
+
+<main>
+  <section class="scene-card">
+    <svg id="scene" viewBox="0 0 320 300" role="img" aria-label="Picture that builds with each wrong guess">
+      <circle cx="282" cy="42" r="24" fill="#f7c948"/>
+      <ellipse cx="60" cy="46" rx="34" ry="14" fill="#ffffff" opacity="0.85"/>
+      <ellipse cx="240" cy="70" rx="28" ry="11" fill="#ffffff" opacity="0.7"/>
+      <rect x="0" y="262" width="320" height="38" fill="#7fb069"/>
+      <!-- 1 base, 2 post, 3 beam, 4 rope, 5 head, 6 body, 7 arms, 8 legs -->
+      <g class="piece" data-piece="1"><rect x="40" y="252" width="120" height="12" rx="4" fill="#8a5a2b"/></g>
+      <g class="piece" data-piece="2"><rect x="62" y="52" width="12" height="204" rx="4" fill="#8a5a2b"/></g>
+      <g class="piece" data-piece="3"><rect x="62" y="42" width="150" height="12" rx="4" fill="#8a5a2b"/><rect x="74" y="54" width="10" height="42" rx="4" fill="#a06a35" transform="rotate(38 79 54)"/></g>
+      <g class="piece" data-piece="4"><rect x="196" y="54" width="5" height="44" fill="#66605c"/></g>
+      <g class="piece" data-piece="5">
+        <circle cx="198" cy="122" r="26" fill="#ffd9b3" stroke="#33302e" stroke-width="3"/>
+        <circle cx="189" cy="117" r="3.5" fill="#33302e"/><circle cx="207" cy="117" r="3.5" fill="#33302e"/>
+        <path d="M188 132 Q198 141 208 132" fill="none" stroke="#33302e" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="180" cy="128" r="5" fill="#f4a7b9" opacity="0.8"/><circle cx="216" cy="128" r="5" fill="#f4a7b9" opacity="0.8"/>
+      </g>
+      <g class="piece" data-piece="6"><rect x="176" y="148" width="44" height="58" rx="14" fill="#0d7680"/></g>
+      <g class="piece" data-piece="7">
+        <path d="M178 160 Q146 138 140 112" fill="none" stroke="#0d7680" stroke-width="13" stroke-linecap="round"/>
+        <path d="M218 160 Q250 138 256 112" fill="none" stroke="#0d7680" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="140" cy="110" r="8" fill="#ffd9b3"/><circle cx="256" cy="110" r="8" fill="#ffd9b3"/>
+      </g>
+      <g class="piece" data-piece="8">
+        <path d="M186 204 L180 248" stroke="#990f3d" stroke-width="15" stroke-linecap="round"/>
+        <path d="M210 204 L216 248" stroke="#990f3d" stroke-width="15" stroke-linecap="round"/>
+        <ellipse cx="176" cy="254" rx="13" ry="6" fill="#33302e"/><ellipse cx="220" cy="254" rx="13" ry="6" fill="#33302e"/>
+      </g>
+      <g id="stars" class="hidden" font-size="26">
+        <text x="120" y="60">⭐</text><text x="238" y="120">⭐</text><text x="96" y="150">⭐</text><text x="262" y="210">⭐</text>
+      </g>
+    </svg>
+    <p id="wrong-line" aria-live="polite"></p>
+  </section>
+
+  <section class="play-card">
+    <p id="message" aria-live="polite">Pick a subject, then tap a letter!</p>
+    <div id="word" aria-label="Word to guess"></div>
+    <p id="hint" class="hidden"></p>
+    <div class="actions">
+      <button type="button" id="hint-btn">💡 Hint</button>
+      <button type="button" id="help-btn">🔤 Show a letter (<span id="helps">2</span>)</button>
+      <button type="button" id="new-btn">🔀 New word</button>
+    </div>
+    <div id="keyboard" aria-label="Letters"></div>
+  </section>
+</main>
+
+<footer>Fully offline · no tracking · score saved only in this browser</footer>
+<script src="words.js"></script>
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
