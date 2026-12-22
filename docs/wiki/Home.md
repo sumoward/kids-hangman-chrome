@@ -17,5 +17,5 @@ no account. The only permission is `storage`, for the score and preferences.
 ## Subjects and levels
 
 🦁 Animals · 🦕 Dinosaurs · 🚀 Space · 🍎 Food · ⚽ Sports ·
-🎨 Colours & Shapes — 124 words, each with a hint.
+🎨 Colours & Shapes · 🌈 All Mix — 170 words, each with a hint.
 🌱 Easy = short phonetic words; 🚀 Harder = longer words.
