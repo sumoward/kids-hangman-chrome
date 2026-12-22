@@ -1,1 +1,23 @@
-{"action":{"default_icon":{"128":"icons/icon128.png","16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png"},"default_popup":"popup.html","default_title":"Kids Hangman — click to play"},"description":"A friendly hangman game for young kids: six subjects, two levels, hints, and a picture that builds piece by piece. Fully offline.","icons":{"128":"icons/icon128.png","16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png"},"manifest_version":3,"name":"Kids Hangman","permissions":["storage"],"version":"1.0.0"}
+{
+  "manifest_version": 3,
+  "name": "Kids Hangman",
+  "version": "1.1.0",
+  "description": "A friendly hangman game for young kids: six subjects plus All Mix, 170 words, hints, gentle sounds, and a picture that builds piece by piece. Fully offline.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Kids Hangman — click to play",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

@@ -18,15 +18,19 @@ your own browser.
 
 ## Features
 
-- **Six subjects**: 🦁 Animals, 🦕 Dinosaurs, 🚀 Space, 🍎 Food, ⚽ Sports,
-  🎨 Colours & Shapes — 124 words, each with its own hint.
+- **Six subjects + All Mix**: 🦁 Animals, 🦕 Dinosaurs, 🚀 Space, 🍎 Food, ⚽ Sports,
+  🎨 Colours & Shapes, plus 🌈 All Mix — 170 words, each with its own hint.
 - **Two levels**: 🌱 Easy (short words for Senior Infants) and 🚀 Harder
   (longer words for 1st Class and up).
 - **Picture builds out**: 8 wrong guesses draw the scene piece by piece
-  (base, post, beam, rope, head, body, arms, legs).
-- **Big A–Z keyboard** for tapping/clicking, plus physical keyboard typing.
-  Correct letters turn teal; wrong ones fade with a line through them.
-- **Score, streak and best streak** (⭐ / 🔥 / 🏆), saved between sessions.
+  (base, post, beam, rope, head, body, arms, legs), with visual **♥ / ♡ hearts**
+  and twinkling celebration stars on a win.
+- **Big A–Z or QWERTY keyboard** for tapping/clicking, plus physical keyboard
+  typing (safely ignoring `Ctrl`/`Cmd`/`Alt` shortcuts).
+- **Gentle offline sounds & Read-aloud hints**: synthesized Web Audio tones
+  with a **🔊/🔇 Sound** toggle plus a **🗣️ Read** button for early readers.
+- **Score, streak and best streak** (⭐ / 🔥 / 🏆), shown in the toolbar popup
+  and saved between sessions (with a 2-click reset option).
 - **Hint button**, two free **Show a letter** helps per word, and
   **New word / Play again**; words don't repeat back to back.
 - Financial Times look — salmon paper, ink, claret/teal, serif display —

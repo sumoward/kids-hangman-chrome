@@ -1,15 +1,16 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const G = require("../extension/game.js");
-const { subjects, wordsFor } = require("../extension/words.js");
+const { subjects, allPickerSubjects, subjectById, wordsFor } = require("../extension/words.js");
 
-test("word lists: six subjects, valid words and hints, no duplicates per list", () => {
+test("word lists: six subjects + All Mix, valid words and hints, no duplicates per list", () => {
   assert.equal(subjects.length, 6);
+  assert.equal(allPickerSubjects().length, 7);
   let total = 0;
   for (const s of subjects) {
     for (const level of ["easy", "harder"]) {
       const words = wordsFor(s.id, level);
-      assert.ok(words.length >= 10, s.id + " " + level);
+      assert.ok(words.length >= 14, s.id + " " + level);
       const seen = new Set();
       for (const [word, hint] of words) {
         total += 1;
@@ -20,7 +21,9 @@ test("word lists: six subjects, valid words and hints, no duplicates per list", 
       }
     }
   }
-  assert.equal(total, 124);
+  assert.equal(total, 170);
+  assert.equal(subjectById("mix").id, "mix");
+  assert.equal(wordsFor("mix", "easy").length + wordsFor("mix", "harder").length, 170);
 });
 
 test("win path: correct guesses reveal and win, points awarded", () => {

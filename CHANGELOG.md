@@ -4,16 +4,36 @@ All notable changes to Kids Hangman (Chrome extension) are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-12-22
+
+### Fixed
+
+- Generated missing crisp PNG extension icons (`extension/icons/icon16.png`,
+  `icon32.png`, `icon48.png`, `icon128.png`) and `docs/preview.png`, so Chrome
+  can load the unpacked extension cleanly and `validate-manifest.js` passes.
+- Fixed keyboard handler intercepting browser shortcuts (`Ctrl+R`, `Ctrl+C`,
+  `Cmd+T`, `Alt+...`) as letter guesses, and prevented `Space` from firing twice
+  when a button has focus.
+- Added missing `.github/workflows/ci.yml` referenced by the README CI badge.
+
+### Added
+
+- Expanded word lists to **170 curated kid-safe words** across all six subjects
+  plus a new **🌈 All Mix** mode (synced with `omarchy-kids-hangman`).
+- Offline synthesized **Web Audio sound effects** (soft chime, boop, win
+  fanfare) with a persisted **🔊/🔇 Sound** toggle.
+- Offline **🗣️ Read** button (`speechSynthesis`) for reading hints aloud to
+  early readers.
+- **A–Z / QWERTY** keyboard layout toggle persisted in storage.
+- Visual **♥ / ♡ hearts**, encouraging face expression swap on loss, twinkling
+  stars + confetti on win (`prefers-reduced-motion` respected), and a 2-click
+  **Reset score** button.
+- Toolbar popup now displays saved ⭐ points, 🔥 streak, and 🏆 best streak.
+
 ## [1.0.0] — 2026-12-22
 
 ### Added
 
-- Manifest V3 Chrome extension: toolbar popup with Play button opening the
-  game in a full tab.
-- Six subjects (Animals, Dinosaurs, Space, Food, Sports, Colours & Shapes),
-  124 words with hints, Easy and Harder levels.
-- Picture that builds piece by piece over 8 wrong guesses; stars on a win.
-- Big A–Z on-screen keyboard plus physical keyboard support.
-- Hint button, two free "show a letter" helps per word.
-- Score, streak and best streak persisted in `chrome.storage.local`.
-- Fully offline; only permission is `storage`.
+- Manifest V3 Chrome extension: toolbar popup, six subjects (124 words), two
+  levels, SVG picture building over 8 wrong guesses, big A–Z keyboard, hints,
+  two free letter reveals, and `chrome.storage.local` persistence.

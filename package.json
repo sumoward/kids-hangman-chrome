@@ -1,1 +1,10 @@
-{"description":"Kids Hangman Chrome extension (Manifest V3) — tests only, no build step.","license":"MIT","name":"kids-hangman-chrome","private":true,"scripts":{"test":"node --test tests/game.test.js && node tests/validate-manifest.js"},"version":"1.0.0"}
+{
+  "description": "Kids Hangman Chrome extension (Manifest V3) — tests only, no build step.",
+  "license": "MIT",
+  "name": "kids-hangman-chrome",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/game.test.js && node tests/validate-manifest.js"
+  },
+  "version": "1.1.0"
+}

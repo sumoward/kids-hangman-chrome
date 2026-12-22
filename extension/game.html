@@ -9,10 +9,16 @@
 <body>
 <header>
   <h1>🎈 Kids Hangman</h1>
-  <div class="score" aria-label="Score">
-    <span>⭐ <b id="points">0</b></span>
-    <span>🔥 streak <b id="streak">0</b></span>
-    <span>🏆 best <b id="best">0</b></span>
+  <div class="header-right">
+    <div class="score" aria-label="Score">
+      <span>⭐ <b id="points">0</b></span>
+      <span>🔥 streak <b id="streak">0</b></span>
+      <span>🏆 best <b id="best">0</b></span>
+    </div>
+    <div class="toggles">
+      <button type="button" id="sound-btn" class="mini-btn" aria-pressed="true" title="Toggle cheerful sound effects">🔊 Sound</button>
+      <button type="button" id="layout-btn" class="mini-btn" title="Switch between A-Z and QWERTY keyboard">A–Z</button>
+    </div>
   </div>
 </header>
 
@@ -28,6 +34,7 @@
   <section class="scene-card">
     <svg id="scene" viewBox="0 0 320 300" role="img" aria-label="Picture that builds with each wrong guess">
       <circle cx="282" cy="42" r="24" fill="#f7c948"/>
+      <circle cx="282" cy="42" r="32" fill="#f7c948" opacity="0.25"/>
       <ellipse cx="60" cy="46" rx="34" ry="14" fill="#ffffff" opacity="0.85"/>
       <ellipse cx="240" cy="70" rx="28" ry="11" fill="#ffffff" opacity="0.7"/>
       <rect x="0" y="262" width="320" height="38" fill="#7fb069"/>
@@ -39,7 +46,8 @@
       <g class="piece" data-piece="5">
         <circle cx="198" cy="122" r="26" fill="#ffd9b3" stroke="#33302e" stroke-width="3"/>
         <circle cx="189" cy="117" r="3.5" fill="#33302e"/><circle cx="207" cy="117" r="3.5" fill="#33302e"/>
-        <path d="M188 132 Q198 141 208 132" fill="none" stroke="#33302e" stroke-width="3" stroke-linecap="round"/>
+        <path id="mouth-happy" d="M188 132 Q198 141 208 132" fill="none" stroke="#33302e" stroke-width="3" stroke-linecap="round"/>
+        <path id="mouth-sad" class="hidden" d="M188 138 Q198 130 208 138" fill="none" stroke="#33302e" stroke-width="3" stroke-linecap="round"/>
         <circle cx="180" cy="128" r="5" fill="#f4a7b9" opacity="0.8"/><circle cx="216" cy="128" r="5" fill="#f4a7b9" opacity="0.8"/>
       </g>
       <g class="piece" data-piece="6"><rect x="176" y="148" width="44" height="58" rx="14" fill="#0d7680"/></g>
@@ -54,26 +62,40 @@
         <ellipse cx="176" cy="254" rx="13" ry="6" fill="#33302e"/><ellipse cx="220" cy="254" rx="13" ry="6" fill="#33302e"/>
       </g>
       <g id="stars" class="hidden" font-size="26">
-        <text x="120" y="60">⭐</text><text x="238" y="120">⭐</text><text x="96" y="150">⭐</text><text x="262" y="210">⭐</text>
+        <text class="star" x="116" y="64">⭐</text>
+        <text class="star" x="236" y="118">⭐</text>
+        <text class="star" x="92" y="152">⭐</text>
+        <text class="star" x="260" y="206">⭐</text>
+        <circle cx="52" cy="120" r="5" fill="#990f3d"/>
+        <circle cx="145" cy="94" r="5" fill="#0d7680"/>
+        <circle cx="264" cy="156" r="5" fill="#990f3d"/>
+        <circle cx="122" cy="212" r="5" fill="#f7c948"/>
       </g>
     </svg>
+    <p id="hearts-line" aria-hidden="true"></p>
     <p id="wrong-line" aria-live="polite"></p>
   </section>
 
   <section class="play-card">
     <p id="message" aria-live="polite">Pick a subject, then tap a letter!</p>
     <div id="word" aria-label="Word to guess"></div>
-    <p id="hint" class="hidden"></p>
+    <div id="hint-box" class="hidden">
+      <p id="hint"></p>
+      <button type="button" id="speak-btn" class="mini-btn" title="Read hint aloud">🗣️ Read</button>
+    </div>
     <div class="actions">
       <button type="button" id="hint-btn">💡 Hint</button>
       <button type="button" id="help-btn">🔤 Show a letter (<span id="helps">2</span>)</button>
-      <button type="button" id="new-btn">🔀 New word</button>
+      <button type="button" id="new-btn" class="primary-btn">🔀 New word</button>
     </div>
     <div id="keyboard" aria-label="Letters"></div>
   </section>
 </main>
 
-<footer>Fully offline · no tracking · score saved only in this browser</footer>
+<footer>
+  <span>Fully offline · no tracking · score saved only in this browser</span>
+  <button type="button" id="reset-btn" class="link-btn">Reset score</button>
+</footer>
 <script src="words.js"></script>
 <script src="game.js"></script>
 <script src="app.js"></script>
