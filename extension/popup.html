@@ -9,13 +9,14 @@
   <div class="balloon" aria-hidden="true">🎈</div>
   <h1>Kids Hangman</h1>
   <p>Six subjects + All Mix, two levels, hints, and a picture that builds piece by piece.</p>
-  <div class="stats" id="stats" aria-label="Saved score">
-    <span>⭐ <b id="p-points">0</b></span>
-    <span>🔥 <b id="p-streak">0</b></span>
-    <span>🏆 <b id="p-best">0</b></span>
+  <div class="stats" role="group" aria-label="Saved score">
+    <span><span aria-hidden="true">⭐</span> Points <b id="p-points">0</b></span>
+    <span><span aria-hidden="true">🔥</span> Streak <b id="p-streak">0</b></span>
+    <span><span aria-hidden="true">🏆</span> Best streak <b id="p-best">0</b></span>
   </div>
-  <button id="play" type="button">▶ Play</button>
+  <button id="play" type="button" disabled>▶ Play</button>
   <p class="small">Opens the game in a full tab. Works offline, no tracking.</p>
+  <script src="storage.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

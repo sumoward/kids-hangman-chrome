@@ -21,8 +21,7 @@ friendly hint a 5-year-old can follow. The tests check format and duplicates.
 
 1. Fork the repo and create a branch.
 2. Make your change.
-3. Run the tests: `node --test tests/game.test.js` and
-   `node tests/validate-manifest.js`.
+3. Run the tests and manifest validator: `npm test`.
 4. Load the extension unpacked (`chrome://extensions` → Developer mode →
    Load unpacked → `extension/`) and play a full game: win one, lose one.
 5. Open a pull request describing what changed and how you tested it.

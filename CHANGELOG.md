@@ -18,7 +18,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Expanded word lists to **170 curated kid-safe words** across all six subjects
+- Expanded word lists to **170 clues (166 unique words)** across all six subjects
   plus a new **🌈 All Mix** mode (synced with `omarchy-kids-hangman`).
 - Offline synthesized **Web Audio sound effects** (soft chime, boop, win
   fanfare) with a persisted **🔊/🔇 Sound** toggle.

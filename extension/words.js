@@ -201,7 +201,7 @@ var subjects = [
             ["PINK", "A pale red colour"],
             ["STAR", "A shape with five points"],
             ["CIRCLE", "A round shape, like a wheel"],
-            ["SQUARE", "A shape with four equal sides"],
+            ["SQUARE", "A shape with four equal sides and four corners like the corner of a page"],
             ["GREEN", "The colour of grass"],
             ["BLACK", "The darkest colour"],
             ["WHITE", "The colour of snow"],

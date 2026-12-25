@@ -2,8 +2,7 @@
 
 ## How I tested it
 
-- [ ] `node --test tests/game.test.js` passes
-- [ ] `node tests/validate-manifest.js` passes
+- [ ] `npm test` passes (game, browser-facing behavior and manifest)
 - [ ] Loaded unpacked in Chrome and played a full game (win and lose)
 
 ## Checklist

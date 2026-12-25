@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Kids Hangman",
   "version": "1.1.0",
-  "description": "A friendly hangman game for young kids: six subjects plus All Mix, 170 words, hints, gentle sounds, and a picture that builds piece by piece. Fully offline.",
+  "description": "Offline hangman for young kids: six subjects plus All Mix, two levels, 170 clues, gentle sounds, and a picture to build.",
   "permissions": ["storage"],
   "icons": {
     "16": "icons/icon16.png",

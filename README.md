@@ -19,7 +19,7 @@ your own browser.
 ## Features
 
 - **Six subjects + All Mix**: 🦁 Animals, 🦕 Dinosaurs, 🚀 Space, 🍎 Food, ⚽ Sports,
-  🎨 Colours & Shapes, plus 🌈 All Mix — 170 words, each with its own hint.
+  🎨 Colours & Shapes, plus 🌈 All Mix — 170 clues (166 unique words).
 - **Two levels**: 🌱 Easy (short words for Senior Infants) and 🚀 Harder
   (longer words for 1st Class and up).
 - **Picture builds out**: 8 wrong guesses draw the scene piece by piece
@@ -28,7 +28,8 @@ your own browser.
 - **Big A–Z or QWERTY keyboard** for tapping/clicking, plus physical keyboard
   typing (safely ignoring `Ctrl`/`Cmd`/`Alt` shortcuts).
 - **Gentle offline sounds & Read-aloud hints**: synthesized Web Audio tones
-  with a **🔊/🔇 Sound** toggle plus a **🗣️ Read** button for early readers.
+  with a **🔊/🔇 Sound** toggle plus **🗣️ Read aloud** when Chrome has an
+  offline English voice. Text hints work even without a voice.
 - **Score, streak and best streak** (⭐ / 🔥 / 🏆), shown in the toolbar popup
   and saved between sessions (with a 2-click reset option).
 - **Hint button**, two free **Show a letter** helps per word, and
@@ -64,8 +65,7 @@ on the device and can be cleared by removing the extension.
 ## Development
 
 ```bash
-node --test tests/game.test.js   # game-logic and word-list tests
-node tests/validate-manifest.js  # manifest + referenced-files check
+npm test  # game logic, word lists, browser-facing behavior and manifest validation
 ```
 
 Word lists live in [`extension/words.js`](extension/words.js) as
@@ -83,8 +83,7 @@ itself is `extension/game.html` + `extension/app.js`.
 ## Links
 
 - Repository: https://github.com/sumoward/kids-hangman-chrome
-- Wiki: https://github.com/sumoward/kids-hangman-chrome/wiki
-- Website: https://sumoward.github.io/kids-hangman-chrome/
+- [Player guide and privacy information](docs/wiki/Home.md)
 
 ## Licence
 

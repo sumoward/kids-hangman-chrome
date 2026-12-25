@@ -6,7 +6,7 @@
 <title>Kids Hangman</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body inert>
 <header>
   <h1>🎈 Kids Hangman</h1>
   <div class="header-right">
@@ -78,10 +78,11 @@
 
   <section class="play-card">
     <p id="message" aria-live="polite">Pick a subject, then tap a letter!</p>
-    <div id="word" aria-label="Word to guess"></div>
+    <div id="word" role="img" aria-label="Word to guess"></div>
+    <p id="hint-announcement" class="visually-hidden" role="status"></p>
     <div id="hint-box" class="hidden">
       <p id="hint"></p>
-      <button type="button" id="speak-btn" class="mini-btn" title="Read hint aloud">🗣️ Read</button>
+      <button type="button" id="speak-btn" class="mini-btn" disabled>Read aloud unavailable offline</button>
     </div>
     <div class="actions">
       <button type="button" id="hint-btn">💡 Hint</button>
@@ -98,6 +99,7 @@
 </footer>
 <script src="words.js"></script>
 <script src="game.js"></script>
+<script src="storage.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
