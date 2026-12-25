@@ -37,6 +37,7 @@ button.primary-btn:hover:not(:disabled) { background: #0a5e66; }
 button.mini-btn { padding: 6px 12px; font-size: 14px; border-width: 1.5px; }
 button.link-btn {
   background: transparent; border: 0; color: var(--muted); font-size: 13px;
+  width: 14em; max-width: calc(100% - 10px);
   text-decoration: underline; padding: 2px 6px; margin-left: 10px;
 }
 button.link-btn:hover { color: var(--claret); background: transparent; }

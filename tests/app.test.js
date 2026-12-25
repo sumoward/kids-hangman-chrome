@@ -162,6 +162,25 @@ function open(shared, { page = "game", voices = [], language = "en-IE" } = {}) {
   };
 }
 
+test("reset requires a second click before clearing the score", async () => {
+  const shared = storage({ score: 50, solved: 1, streak: 1, bestStreak: 1 });
+  const tab = open(shared);
+  await tick();
+  const reset = tab.ids["reset-btn"];
+
+  reset.click();
+  await tick();
+  assert.equal(reset.textContent, "Click again to confirm reset");
+  assert.equal(tab.ids.points.textContent, 50);
+  assert.deepEqual(shared.writes, []);
+
+  reset.click();
+  await tick();
+  assert.equal(reset.textContent, "Reset score");
+  assert.equal(tab.ids.points.textContent, 0);
+  assert.deepEqual(shared.data, { score: 0, solved: 0, streak: 0, bestStreak: 0 });
+});
+
 test("a reset and preference change sync across Chrome tabs and the popup without restoring old stats", async () => {
   const shared = storage({ points: 55, streak: 1, best: 2 });
   const a = open(shared);
