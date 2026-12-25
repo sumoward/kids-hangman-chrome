@@ -171,17 +171,17 @@
     var game = state.game;
     if (game.status === "won") {
       var pts = G.pointsFor(game);
+      message = "⭐ You did it! The word was " + game.word;
       updateStats(function (stats) {
         stats.score += pts;
         stats.solved += 1;
         stats.streak += 1;
         stats.bestStreak = Math.max(stats.bestStreak, stats.streak);
         return stats;
-      });
-      message = "⭐ You did it! The word was " + game.word + " (+" + pts + " points)";
+      }, message, message + " (+" + pts + " points)");
     } else if (game.status === "lost") {
-      updateStats(function (stats) { stats.streak = 0; return stats; });
       message = "Good try! The word was " + game.word + ". Play again?";
+      updateStats(function (stats) { stats.streak = 0; return stats; }, message, message);
     }
     render(message, game.status !== "playing");
   }
@@ -192,9 +192,16 @@
     $("best").textContent = state.stats.bestStreak;
   }
 
-  async function updateStats(change) {
-    state.stats = await store.updateStats(function () { return Object.assign({}, state.stats); }, change);
+  async function updateStats(change, message, successMessage, failureMessage) {
+    var game = state.game;
+    var result = await store.updateStats(change);
+    if (result.stats) state.stats = result.stats;
     renderStats();
+    var feedback = $("message");
+    if (state.game === game && feedback.textContent === message) {
+      var next = result.saved ? successMessage : failureMessage || message + " Score couldn't be saved.";
+      if (next !== message) feedback.textContent = next;
+    }
   }
 
   function render(message, roundEnded) {
@@ -317,8 +324,10 @@
     }
     state.resetArmed = false;
     $("reset-btn").textContent = "Reset score";
-    updateStats(function () { return store.stats({}); });
-    render("Score reset — ready for a fresh start!");
+    var message = "Resetting score…";
+    updateStats(function () { return store.stats({}); }, message, "Score reset — ready for a fresh start!",
+                "Couldn't reset the saved score. Try again.");
+    render(message);
   });
 
   var loadVersion = 0;
@@ -327,7 +336,7 @@
     var saved = await store.read();
     if (version !== loadVersion || (!saved && state.game)) return;
     saved = saved || {};
-    if (!store.hasPendingStats()) state.stats = store.stats(saved);
+    state.stats = store.stats(saved);
     state.sound = typeof saved.sound === "boolean" ? saved.sound : true;
     var layout = saved.layout === "qwerty" ? "qwerty" : "az";
     var layoutChanged = state.layout !== layout;

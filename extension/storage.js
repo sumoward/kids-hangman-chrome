@@ -6,7 +6,6 @@
   var statKeys = ["score", "solved", "streak", "bestStreak"];
   var legacyKeys = { score: "points", bestStreak: "best" };
   var keys = statKeys.concat(["points", "best", "subject", "level", "sound", "layout"]);
-  var pendingStats = [];
 
   function parse(raw) {
     try {
@@ -78,24 +77,14 @@
     stats: stats,
     save: function (data) { return serialize(function () { return write(data); }).catch(function () { return false; }); },
     watch: watch,
-    hasPendingStats: function () { return pendingStats.length > 0; },
-    updateStats: async function (current, change) {
-      var next;
-      try {
-        await serialize(async function () {
-          pendingStats.push(change);
-          var saved = await read();
-          next = saved ? pendingStats.reduce(function (total, apply) { return apply(total); }, stats(saved))
-                       : change(current());
-          if (saved && await write(next)) pendingStats = [];
-        });
-      } catch (e) {
-        if (!next) {
-          pendingStats.push(change);
-          next = change(current());
-        }
-      }
-      return next;
+    updateStats: function (change) {
+      return serialize(async function () {
+        var saved = await read();
+        if (!saved) return { stats: null, saved: false };
+        var previous = stats(saved);
+        var next = change(Object.assign({}, previous));
+        return await write(next) ? { stats: next, saved: true } : { stats: previous, saved: false };
+      }).catch(function () { return { stats: null, saved: false }; });
     }
   };
 })();

@@ -240,11 +240,11 @@ test("corrupt stats, Chrome lastError, and read/write exceptions leave the game 
   assert.equal(game.ids["layout-btn"].textContent, "A–Z");
 
   for (const [mode, errors, expectedScore] of [
-    ["chrome", { failRead: true }, 55],
-    ["chrome", { throwRead: true }, 55],
-    ["chrome", { failWrite: true }, 105],
-    ["chrome", { throwWrite: true }, 105],
-    ["local", { corrupt: true, throwWrite: true }, 55]
+    ["chrome", { failRead: true }, 0],
+    ["chrome", { throwRead: true }, 0],
+    ["chrome", { failWrite: true }, 50],
+    ["chrome", { throwWrite: true }, 50],
+    ["local", { corrupt: true, throwWrite: true }, 0]
   ]) {
     const shared = Object.assign(storage({ score: 50 }, mode), errors);
     const game = open(shared);
@@ -256,36 +256,71 @@ test("corrupt stats, Chrome lastError, and read/write exceptions leave the game 
     for (const letter of "CAT") game.key(letter);
     await tick();
     assert.equal(game.ids.points.textContent, expectedScore);
+    assert.match(game.ids.message.textContent, /couldn't be saved/);
     assert.equal(game.ids["sound-btn"].getAttribute("aria-pressed"), "false");
     assert.equal(shared.data.score, 50);
   }
 });
 
-test("a failed win is carried forward onto the latest saved stats when storage recovers", async () => {
+test("a failed win leaves the displayed score unchanged and the next win saves normally", async () => {
   const shared = storage({ score: 50 });
+  const tab = open(shared);
+  await tick();
+  shared.failWrite = true;
+  for (const letter of "CAT") tab.key(letter);
+  await tick();
+  assert.equal(tab.ids.points.textContent, 50);
+  assert.doesNotMatch(tab.ids.message.textContent, /\+55 points/);
+  assert.match(tab.ids.message.textContent, /couldn't be saved/);
+  assert.equal(shared.data.score, 50);
+
+  shared.failWrite = false;
+  tab.ids["new-btn"].click();
+  for (const letter of "DOG") tab.key(letter);
+  await tick();
+  assert.deepEqual(shared.data, { score: 105, solved: 1, streak: 1, bestStreak: 1 });
+  assert.equal(tab.ids.points.textContent, 105);
+  assert.match(tab.ids.message.textContent, /\+55 points/);
+});
+
+test("a failed win is not replayed after another tab resets the score", async () => {
+  const shared = storage({ score: 50, solved: 1, streak: 1, bestStreak: 1 });
   const tab = open(shared);
   const peer = open(shared);
   await tick();
   shared.failWrite = true;
   for (const letter of "CAT") tab.key(letter);
   await tick();
-  assert.equal(tab.ids.points.textContent, 105);
-  assert.equal(shared.data.score, 50);
-
   shared.failWrite = false;
-  peer.ids["sound-btn"].click();
+  peer.reset();
   await tick();
-  assert.equal(tab.ids.points.textContent, 105);
-  for (const letter of "CAT") peer.key(letter);
-  await tick();
-  assert.equal(shared.data.score, 105);
+  assert.equal(tab.ids.points.textContent, 0);
 
   tab.ids["new-btn"].click();
   for (const letter of "DOG") tab.key(letter);
   await tick();
-  assert.deepEqual(shared.data, { score: 215, solved: 3, streak: 3, bestStreak: 3, sound: false });
-  assert.equal(tab.ids.points.textContent, 215);
-  assert.equal(peer.ids.points.textContent, 215);
+  assert.deepEqual(shared.data, { score: 55, solved: 1, streak: 1, bestStreak: 1 });
+  assert.equal(peer.ids.points.textContent, 55);
+});
+
+test("a failed reset is not replayed after another tab wins", async () => {
+  const shared = storage({ score: 50, solved: 1, streak: 1, bestStreak: 1 });
+  const tab = open(shared);
+  const peer = open(shared);
+  await tick();
+  shared.failWrite = true;
+  tab.reset();
+  await tick();
+  assert.equal(tab.ids.points.textContent, 50);
+  assert.match(tab.ids.message.textContent, /couldn't reset/i);
+  shared.failWrite = false;
+  for (const letter of "CAT") peer.key(letter);
+  await tick();
+  assert.equal(tab.ids.points.textContent, 105);
+
+  for (const letter of "CAT") tab.key(letter);
+  await tick();
+  assert.deepEqual(shared.data, { score: 160, solved: 3, streak: 3, bestStreak: 3 });
 });
 
 test("a standalone win repairs malformed JSON and survives reload without a preference change", async () => {
