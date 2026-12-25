@@ -327,7 +327,7 @@
     var saved = await store.read();
     if (version !== loadVersion || (!saved && state.game)) return;
     saved = saved || {};
-    state.stats = store.stats(saved);
+    if (!store.hasPendingStats()) state.stats = store.stats(saved);
     state.sound = typeof saved.sound === "boolean" ? saved.sound : true;
     var layout = saved.layout === "qwerty" ? "qwerty" : "az";
     var layoutChanged = state.layout !== layout;

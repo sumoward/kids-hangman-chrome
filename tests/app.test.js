@@ -74,6 +74,7 @@ function storage(initial = {}, mode = "chrome") {
           setItem(key, value) {
             if (control.throwWrite) throw new Error("write failed");
             const oldValue = raw;
+            control.corrupt = false;
             raw = value;
             Object.assign(data, JSON.parse(raw));
             for (const tab of clients) if (tab !== client) tab.emit("storage", { key, oldValue, newValue: value });
@@ -258,6 +259,47 @@ test("corrupt stats, Chrome lastError, and read/write exceptions leave the game 
     assert.equal(game.ids["sound-btn"].getAttribute("aria-pressed"), "false");
     assert.equal(shared.data.score, 50);
   }
+});
+
+test("a failed win is carried forward onto the latest saved stats when storage recovers", async () => {
+  const shared = storage({ score: 50 });
+  const tab = open(shared);
+  const peer = open(shared);
+  await tick();
+  shared.failWrite = true;
+  for (const letter of "CAT") tab.key(letter);
+  await tick();
+  assert.equal(tab.ids.points.textContent, 105);
+  assert.equal(shared.data.score, 50);
+
+  shared.failWrite = false;
+  peer.ids["sound-btn"].click();
+  await tick();
+  assert.equal(tab.ids.points.textContent, 105);
+  for (const letter of "CAT") peer.key(letter);
+  await tick();
+  assert.equal(shared.data.score, 105);
+
+  tab.ids["new-btn"].click();
+  for (const letter of "DOG") tab.key(letter);
+  await tick();
+  assert.deepEqual(shared.data, { score: 215, solved: 3, streak: 3, bestStreak: 3, sound: false });
+  assert.equal(tab.ids.points.textContent, 215);
+  assert.equal(peer.ids.points.textContent, 215);
+});
+
+test("a standalone win repairs malformed JSON and survives reload without a preference change", async () => {
+  const shared = storage({}, "local");
+  shared.corrupt = true;
+  const tab = open(shared);
+  await tick();
+  assert.equal(tab.ids.points.textContent, 0);
+  for (const letter of "CAT") tab.key(letter);
+  await tick();
+  assert.deepEqual(shared.data, { score: 55, solved: 1, streak: 1, bestStreak: 1 });
+  const reloaded = open(shared);
+  await tick();
+  assert.equal(reloaded.ids.points.textContent, 55);
 });
 
 test("read-aloud waits for a verified local English voice and prefers the browser language", async () => {

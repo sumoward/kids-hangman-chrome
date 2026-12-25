@@ -6,10 +6,13 @@
   var statKeys = ["score", "solved", "streak", "bestStreak"];
   var legacyKeys = { score: "points", bestStreak: "best" };
   var keys = statKeys.concat(["points", "best", "subject", "level", "sound", "layout"]);
+  var pendingStats = [];
 
   function parse(raw) {
-    var value = JSON.parse(raw || "{}");
-    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    try {
+      var value = JSON.parse(raw || "{}");
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    } catch (e) { return {}; }
   }
 
   function validStat(value) {
@@ -44,8 +47,7 @@
         if (area) {
           area.set(data, function () { resolve(!chromeApi.runtime.lastError); });
         } else {
-          var current;
-          try { current = parse(localStorage.getItem(key)); } catch (e) { current = {}; }
+          var current = parse(localStorage.getItem(key));
           localStorage.setItem(key, JSON.stringify(Object.assign(current, data)));
           resolve(true);
         }
@@ -76,15 +78,23 @@
     stats: stats,
     save: function (data) { return serialize(function () { return write(data); }).catch(function () { return false; }); },
     watch: watch,
+    hasPendingStats: function () { return pendingStats.length > 0; },
     updateStats: async function (current, change) {
       var next;
       try {
         await serialize(async function () {
+          pendingStats.push(change);
           var saved = await read();
-          next = change(saved ? stats(saved) : current());
-          if (saved) await write(next);
+          next = saved ? pendingStats.reduce(function (total, apply) { return apply(total); }, stats(saved))
+                       : change(current());
+          if (saved && await write(next)) pendingStats = [];
         });
-      } catch (e) { next = change(current()); }
+      } catch (e) {
+        if (!next) {
+          pendingStats.push(change);
+          next = change(current());
+        }
+      }
       return next;
     }
   };
