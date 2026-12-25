@@ -3,6 +3,7 @@
 A friendly hangman game for young kids (Senior Infants to 1st Class, about
 age 5–7), as a Manifest V3 Chrome extension. Fully offline, no tracking,
 no account. The only permission is `storage`, for the score and preferences.
+Saved scores are shared across game tabs and shown in the toolbar popup.
 
 - Repository: https://github.com/sumoward/kids-hangman-chrome
 

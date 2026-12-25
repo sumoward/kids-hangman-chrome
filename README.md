@@ -11,10 +11,9 @@ piece by piece with each wrong guess — gallows, then a smiling character with
 a teal jumper, waving arms and claret trousers. Win and the stars come out.
 
 Fully offline. No tracking, no network calls, no account. The only permission
-is `storage`, used to remember the score, streak and last subject/level in
-your own browser.
+is `storage`, used to remember scores and preferences in your own browser.
 
-![Kids Hangman preview](docs/preview.png)
+![Illustration of the Kids Hangman layout, with a picture on the left and word blanks and letter buttons on the right](docs/preview.png)
 
 ## Features
 
@@ -29,9 +28,11 @@ your own browser.
   typing (safely ignoring `Ctrl`/`Cmd`/`Alt` shortcuts).
 - **Gentle offline sounds & Read-aloud hints**: synthesized Web Audio tones
   with a **🔊/🔇 Sound** toggle plus **🗣️ Read aloud** when Chrome has an
-  offline English voice. Text hints work even without a voice.
+  offline English voice. Otherwise, **Read aloud unavailable offline** is
+  disabled and the text hint still works.
 - **Score, streak and best streak** (⭐ / 🔥 / 🏆), shown in the toolbar popup
-  and saved between sessions (with a 2-click reset option).
+  and saved between sessions. Saved scores, sound and keyboard layout stay
+  in sync across open game tabs; the popup shows the shared score.
 - **Hint button**, two free **Show a letter** helps per word, and
   **New word / Play again**; words don't repeat back to back.
 - Financial Times look — salmon paper, ink, claret/teal, serif display —
@@ -55,12 +56,15 @@ No build step: the extension is plain HTML, CSS and JavaScript.
 - **💡 Hint** shows a clue. **🔤 Show a letter** reveals one letter free
   (twice per word). **🔀 New word** deals a fresh word.
 - After a win or loss, **▶ Play again** (or Enter/Space) deals the next word.
+  Focus moves to **Play again** at the end of the round.
 
 ## Privacy
 
 No data leaves the browser. There are no network requests, no analytics and
-no third-party code. Score and preferences live in `chrome.storage.local`
-on the device and can be cleared by removing the extension.
+no third-party code. Scores and preferences (sound, keyboard layout, and
+last subject and level) live in `chrome.storage.local` on the device. Select
+**Reset score** twice to clear the scores without changing preferences, or
+remove the extension to clear everything.
 
 ## Development
 

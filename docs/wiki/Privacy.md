@@ -8,5 +8,6 @@ Kids Hangman collects nothing.
 - One permission only: `storage`, used to remember your score, words solved,
   streak, best streak, sound toggle, keyboard layout (A–Z / QWERTY), and last subject/level
   in `chrome.storage.local` on your device.
-- Use **Reset score** in the footer anytime, or remove the extension to delete
-  all stored data.
+- Select **Reset score** twice in the footer to clear points, words solved,
+  streak and best streak. This keeps your preferences. Remove the extension
+  to delete all its stored data.

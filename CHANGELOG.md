@@ -4,6 +4,27 @@ All notable changes to Kids Hangman (Chrome extension) are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Open game tabs share saved scores, sound and keyboard layout. The toolbar
+  popup updates its score display when the saved totals change.
+- Read aloud uses only local English voices and is disabled when none is
+  available. Text hints remain available.
+- Screen readers can identify selected subjects and levels, revealed letters
+  and blanks, hints, and popup scores. Keyboard focus moves to another
+  available control when a focused guess or hint control is used up, and to
+  **Play again** at the end of a round.
+
+### Fixed
+
+- Overlapping score updates from multiple tabs no longer overwrite one
+  another. Invalid saved totals fall back to zero, and the game reports
+  a failed score save or reset without displaying unsaved totals.
+- The game and popup wait for the initial storage read before accepting input,
+  and typing in editable controls no longer triggers letter guesses.
+
 ## [1.1.0] — 2026-12-22
 
 ### Fixed
