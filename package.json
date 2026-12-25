@@ -4,7 +4,7 @@
   "name": "kids-hangman-chrome",
   "private": true,
   "scripts": {
-    "test": "node --test tests/game.test.js && node tests/validate-manifest.js"
+    "test": "node --test tests/*.test.js && node tests/validate-manifest.js"
   },
   "version": "1.1.0"
 }

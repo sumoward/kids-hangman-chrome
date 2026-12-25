@@ -24,6 +24,8 @@ test("word lists: six subjects + All Mix, valid words and hints, no duplicates p
   assert.equal(total, 170);
   assert.equal(subjectById("mix").id, "mix");
   assert.equal(wordsFor("mix", "easy").length + wordsFor("mix", "harder").length, 170);
+  const mixed = wordsFor("mix", "easy").concat(wordsFor("mix", "harder"));
+  assert.equal(new Set(mixed.map(([word]) => word)).size, 166);
 });
 
 test("win path: correct guesses reveal and win, points awarded", () => {
@@ -69,4 +71,37 @@ test("show-a-letter help reveals without a wrong guess, twice only", () => {
 test("pickWord avoids repeating the last word", () => {
   const words = [["CAT", "h"], ["DOG", "h"]];
   for (let i = 0; i < 20; i++) assert.equal(G.pickWord(words, "CAT")[0], "DOG");
+});
+
+test("one guess reveals every occurrence of a repeated letter", () => {
+  const g = G.newGame(["EGG", "hint"]);
+  assert.deepEqual(G.guess(g, "G"), { accepted: true, correct: true });
+  assert.deepEqual(G.display(g), ["_", "G", "G"]);
+  assert.equal(g.status, "playing");
+  G.guess(g, "E");
+  assert.equal(g.status, "won");
+});
+
+test("a free letter can finish the round and cannot be used again after winning", () => {
+  const g = G.newGame(["EGG", "hint"]);
+  G.guess(g, "E");
+  assert.equal(G.showLetter(g, () => 0), "G");
+  assert.equal(g.status, "won");
+  assert.equal(g.helpsLeft, 1);
+  assert.equal(G.showLetter(g), null);
+});
+
+test("winning awards exact points, including five bonus points for not reading the hint", () => {
+  for (const [hintUsed, score] of [[false, 45], [true, 40]]) {
+    const g = G.newGame(["CAT", "hint"]);
+    g.hintUsed = hintUsed;
+    for (const letter of "XYCAT") G.guess(g, letter);
+    assert.equal(G.pointsFor(g), score);
+  }
+});
+
+test("word selection handles empty and single-entry pools", () => {
+  const cat = ["CAT", "hint"];
+  assert.equal(G.pickWord([], "CAT", () => 0), null);
+  assert.equal(G.pickWord([cat], "CAT", () => 0), cat);
 });

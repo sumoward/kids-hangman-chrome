@@ -9,11 +9,11 @@
    (browser shortcuts like `Ctrl+R` are safely ignored). Switch between **A–Z**
    and **QWERTY** layouts anytime in the header.
    - Correct letters turn teal and appear in the word.
-   - Wrong letters fade with a strikethrough, one heart (`♥` → `♡`) empties,
+   - Wrong letters are struck through, one heart (`♥` → `♡`) empties,
      and the picture builds one piece at a time (8 wrong guesses finish the
      picture).
-4. Stuck? **💡 Hint** shows a clue (with an offline **🗣️ Read** button to read
-   it aloud for early readers!), and **🔤 Show a letter** reveals one letter
+4. Stuck? **💡 Hint** shows a clue. **🗣️ Read aloud** reads it using an offline
+   English voice if one is available. **🔤 Show a letter** reveals one letter
    free, twice per word.
 5. Toggle gentle offline sound effects anytime with **🔊 Sound / 🔇 Muted**.
 6. Win and the stars & confetti come out ⭐. Score, streak and best streak are

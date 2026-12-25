@@ -19,12 +19,12 @@ Education
 ## Description
 
 A friendly hangman game for young kids (Senior Infants to 1st Class, about
-age 5–7). Pick a subject — Animals, Dinosaurs, Space, Food, Sports, or
-Colours & Shapes — and a level, then tap the big letters or type them.
+age 5–7). Pick Animals, Dinosaurs, Space, Food, Sports, Colours & Shapes,
+or All Mix, then choose a level and tap the big letters or type them.
 Wrong guesses build a cheerful picture piece by piece; win and the stars
 come out.
 
-- 124 words, each with its own hint
+- 170 clues (166 unique words)
 - Easy (short phonetic words) and Harder levels
 - Hint button and two free "show a letter" helps per word
 - Score, streak and best streak saved on the device
@@ -33,9 +33,9 @@ come out.
 
 ## Assets prepared
 
-- `store/icon128.png` — 128×128 store icon
-- `store/screenshot-1280x800.png` — 1280×800 screenshot
-- Privacy policy URL: https://github.com/sumoward/kids-hangman-chrome/wiki/Privacy
+- [128×128 extension icon](../extension/icons/icon128.png)
+- [Repository preview](../docs/preview.png); capture a 1280×800 screenshot before submission.
+- Privacy policy URL: https://github.com/sumoward/kids-hangman-chrome/blob/master/docs/wiki/Privacy.md
 
 ## Single purpose statement
 
@@ -45,5 +45,5 @@ the toolbar popup.
 
 ## Permission justification
 
-`storage` — remembers the child's score, streak, best streak and last
-subject/level locally between sessions. No data leaves the device.
+`storage` — remembers game progress, the last subject and level, and sound
+and keyboard preferences locally between sessions. No data leaves the device.
