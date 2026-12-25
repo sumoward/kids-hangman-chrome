@@ -27,7 +27,8 @@ come out.
 - 170 clues (166 unique words)
 - Easy (short phonetic words) and Harder levels
 - Hint button and two free "show a letter" helps per word
-- Score, streak and best streak saved on the device
+- Optional read-aloud for hints when an offline English voice is available
+- Score, streak and best streak saved on the device and shared across game tabs
 - Fully offline: no tracking, no ads, no account
 - Only permission: storage, for the score and preferences
 
